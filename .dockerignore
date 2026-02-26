@@ -1,0 +1,25 @@
+# Dependencies - Docker will install these fresh inside the container
+node_modules
+npm-debug.log*
+
+# Next.js build output - Docker will build this fresh too
+.next
+out
+
+# Git history - not needed inside the image
+.git
+.gitignore
+
+# Local env files - never bake secrets into an image
+.env
+.env.local
+.env*.local
+
+# Editor and OS clutter
+.DS_Store
+*.pem
+.vscode
+
+# Docker files themselves don't need to be inside the image
+Dockerfile
+docker-compose.yml

@@ -1,0 +1,24 @@
+services:
+  app:
+    # Build the image from the Dockerfile in the current directory
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: deps
+
+    # Map port 3000 on your machine to port 3000 inside the container
+    ports:
+      - "3000:3000"
+
+    # Mount your local source code into the container so changes reflect immediately
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+
+    # Environment variables for local development
+    environment:
+      - NODE_ENV=development
+
+    # Override the Dockerfile CMD — run dev server instead of production server
+    command: npm run dev
